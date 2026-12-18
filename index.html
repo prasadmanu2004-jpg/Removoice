@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RemoVoice — Speak. We write it down. | Remostart</title>
+  <meta name="description" content="RemoVoice by Remostart turns your voice into clean, editable text right in your browser. Live transcription, multiple languages, copy and export in one click." />
+  <meta name="theme-color" content="#030a14" />
+  <meta property="og:title" content="RemoVoice — Voice to Text by Remostart" />
+  <meta property="og:description" content="Speak naturally. RemoVoice writes it down — live, in your browser, ready to copy or export." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <!-- ================= NAV ================= -->
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="brand" href="#top" aria-label="RemoVoice home">
+          <img src="assets/logo-white.svg" alt="Remostart" width="110" height="50" class="brand-logo" />
+          <span class="brand-divider" aria-hidden="true"></span>
+          <span class="brand-product">RemoVoice</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#workspace">Workspace</a>
+          <a href="#how">How it works</a>
+          <a href="#privacy">Privacy</a>
+          <a href="https://www.remostart.app" target="_blank" rel="noopener">Remostart ↗</a>
+        </nav>
+
+        <div class="nav-status" id="navStatus">
+          <span class="nav-status-dot" aria-hidden="true"></span>
+          <span>Browser ready</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- ================= HERO ================= -->
+      <section class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-rays" aria-hidden="true"></div>
+
+        <div class="hero-inner">
+          <div class="badge">
+            <span class="badge-dot" aria-hidden="true"></span>
+            <span>Voice to Text Studio</span>
+          </div>
+
+          <h1 class="hero-title">
+            Speak freely.<br />
+            <span class="text-brand">We write it down.</span>
+          </h1>
+
+          <p class="hero-sub">
+            RemoVoice turns your voice into clean, editable text in real time — right in your
+            browser. Record ideas, notes and drafts without touching the keyboard.
+          </p>
+
+          <div class="hero-chips">
+            <span class="chip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>
+              Live transcription
+            </span>
+            <span class="chip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+              Private by design
+            </span>
+            <span class="chip">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 3v6h6"/></svg>
+              No install needed
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= WORKSPACE ================= -->
+      <section class="workspace" id="workspace">
+        <div class="frame">
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
+
+          <div class="studio">
+            <!-- Mic pane -->
+            <div class="mic-pane">
+              <div class="pane-top">
+                <span class="status-pill" id="statusPill" role="status" aria-live="polite">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span id="statusText">Ready to listen</span>
+                </span>
+                <span class="timer" id="timer" aria-label="Recording duration">00:00</span>
+              </div>
+
+              <div class="wave-wrap" aria-hidden="true">
+                <canvas id="wave" class="wave"></canvas>
+              </div>
+
+              <button class="mic-btn" id="micBtn" type="button" aria-pressed="false" aria-label="Start recording">
+                <span class="mic-ring" aria-hidden="true"></span>
+                <span class="mic-core" aria-hidden="true">
+                  <svg class="icon-mic" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                    <path d="M5 10a7 7 0 0 0 14 0"></path>
+                    <path d="M12 17v5"></path>
+                    <path d="M8 22h8"></path>
+                  </svg>
+                  <svg class="icon-stop" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="6" y="6" width="12" height="12" rx="2.5"></rect>
+                  </svg>
+                </span>
+              </button>
+
+              <p class="mic-hint" id="micHint">Tap the microphone and start speaking</p>
+
+              <div class="mic-controls">
+                <label class="select-field" for="langSelect">
+                  <span class="select-label">Language</span>
+                  <select id="langSelect" aria-label="Transcription language">
+                    <option value="en-US">English (US)</option>
+                    <option value="en-GB">English (UK)</option>
+                    <option value="en-IN">English (India)</option>
+                    <option value="en-NG">English (Nigeria)</option>
+                    <option value="hi-IN">हिन्दी (Hindi)</option>
+                    <option value="es-ES">Español (Spanish)</option>
+                    <option value="fr-FR">Français (French)</option>
+                    <option value="de-DE">Deutsch (German)</option>
+                    <option value="pt-BR">Português (Brazil)</option>
+                    <option value="ar-SA">العربية (Arabic)</option>
+                    <option value="zh-CN">中文 (Chinese)</option>
+                    <option value="ja-JP">日本語 (Japanese)</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="alert" id="alertBox" role="alert" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+                <span id="alertText"></span>
+              </div>
+            </div>
+
+            <!-- Transcript pane -->
+            <div class="transcript-pane">
+              <div class="pane-head">
+                <div class="pane-title">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h10"/><path d="M4 18h14"/></svg>
+                  <h2>Transcript</h2>
+                </div>
+                <span class="live-badge" id="liveBadge" hidden>
+                  <span class="live-dot" aria-hidden="true"></span> Live
+                </span>
+              </div>
+
+              <div class="editor">
+                <textarea
+                  id="transcript"
+                  spellcheck="false"
+                  placeholder="Your words will appear here as you speak…"
+                  aria-label="Transcript"
+                ></textarea>
+                <div class="interim" id="interim" aria-live="polite"></div>
+              </div>
+
+              <div class="toolbar">
+                <button class="btn btn-primary" id="copyBtn" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy text
+                </button>
+                <button class="btn" id="downloadBtn" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+                  Download .txt
+                </button>
+                <button class="btn btn-ghost" id="clearBtn" type="button">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                  Clear
+                </button>
+              </div>
+
+              <div class="stats" aria-live="off">
+                <div class="stat">
+                  <span class="stat-value" id="wordCount">0</span>
+                  <span class="stat-label">Words</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-value" id="charCount">0</span>
+                  <span class="stat-label">Characters</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-value" id="sessionCount">0</span>
+                  <span class="stat-label">Sessions</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= HOW IT WORKS ================= -->
+      <section class="section" id="how">
+        <div class="section-head">
+          <div class="badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/></svg>
+            <span>How it works</span>
+          </div>
+          <h2>From voice to text in <span class="text-brand">three steps</span></h2>
+          <p>No setup, no downloads, no friction. Just open RemoVoice and start talking.</p>
+        </div>
+
+        <div class="step-grid">
+          <article class="step-card">
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v5"/></svg>
+            </div>
+            <span class="step-num">01</span>
+            <h3>Speak</h3>
+            <p>Tap the microphone, allow access once, and talk naturally in your preferred language.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h3l2-7 4 14 3-10 2 5h6"/></svg>
+            </div>
+            <span class="step-num">02</span>
+            <h3>Watch it transcribe</h3>
+            <p>Words stream onto the page live as you speak. Pause whenever you like — RemoVoice keeps listening.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+            </div>
+            <span class="step-num">03</span>
+            <h3>Edit &amp; export</h3>
+            <p>Polish the transcript directly in the editor, then copy it or download it as a clean text file.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= PRIVACY ================= -->
+      <section class="section section-tight" id="privacy">
+        <div class="privacy-card">
+          <div class="privacy-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <div>
+            <h2>Your voice stays yours</h2>
+            <p>
+              RemoVoice doesn't record, upload or store audio files. Speech is converted to text
+              by your browser's built-in speech engine, your transcript is kept only in this browser,
+              and you can wipe it at any time with <strong>Clear</strong>.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/logo-white.svg" alt="Remostart" width="96" height="44" />
+          <p>Remostart · Software · AI · Talent · Growth</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://www.remostart.app" target="_blank" rel="noopener">remostart.app</a>
+          <a href="https://www.remostarts.com" target="_blank" rel="noopener">remostarts.com</a>
+          <a href="#workspace">Back to workspace</a>
+        </div>
+      </div>
+      <div class="footer-base">
+        <span>© <span id="year"></span> Remostart. All rights reserved.</span>
+        <span>RemoVoice — built for the Remostart product suite.</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
